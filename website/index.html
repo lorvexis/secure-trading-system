@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Secure Trading System</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo">STS</div>
+        <div class="brand-text">
+          <h1>Secure Trading System</h1>
+          <p class="muted">Prototype trading platform — database & cybersecurity</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#database" class="nav-link">Database</a>
+        <a href="#security" class="nav-link">Security</a>
+        <a href="#demo" class="nav-link">Demo</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="section hero">
+      <div class="container hero-inner">
+        <div class="hero-card">
+          <h2>Secure Trading System</h2>
+          <p class="lead">A lightweight prototype of a trading platform emphasizing database integrity and cybersecurity.</p>
+          <div class="cta">
+            <a href="#database" class="btn primary">Explore Database</a>
+            <a href="#demo" class="btn outline">Try Demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATABASE -->
+    <section id="database" class="section">
+      <div class="container narrow">
+        <h3>Database Structure</h3>
+        <p class="muted">Relational schema designed for trading operations with strong integrity and transaction safety.</p>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <h4>Users</h4>
+            <p><strong>Columns:</strong> user_id (UUID), email, password_hash, created_at</p>
+          </div>
+          <div class="card">
+            <h4>Accounts</h4>
+            <p><strong>Columns:</strong> account_id (UUID), user_id (FK), balance, currency</p>
+          </div>
+          <div class="card">
+            <h4>Assets</h4>
+            <p><strong>Columns:</strong> asset_id (UUID), symbol, name, class, tick_size</p>
+          </div>
+          <div class="card">
+            <h4>Orders</h4>
+            <p><strong>Columns:</strong> order_id, account_id, asset_id, side, type, qty, status</p>
+          </div>
+          <div class="card">
+            <h4>Trades</h4>
+            <p><strong>Columns:</strong> trade_id, order_id, executed_qty, price, fee, time</p>
+          </div>
+          <div class="card">
+            <h4>Positions</h4>
+            <p><strong>Columns:</strong> position_id, account_id, asset_id, quantity, avg_price</p>
+          </div>
+        </div>
+
+        <div class="er">
+  <h4>Entity-Relationship Diagram</h4>
+  <img src="er-diagram.png.png" alt="ER Diagram of Secure Trading System" class="er-img">
+    </div>
+
+      </div>
+    </section>
+
+    <!-- SECURITY -->
+    <section id="security" class="section alt">
+      <div class="container narrow">
+        <h3>Cybersecurity Measures</h3>
+        <p class="muted">Layered defenses: secure coding, encryption, access control, monitoring and backups.</p>
+
+        <ul class="features">
+          <li><strong>SQL Injection:</strong> parameterized queries / prepared statements</li>
+          <li><strong>Unauthorized Access:</strong> MFA, RBAC, secure password hashing</li>
+          <li><strong>Data Breach:</strong> encryption at rest & in transit (TLS, pgcrypto)</li>
+          <li><strong>Insider Misuse:</strong> audit logs, least-privilege roles</li>
+          <li><strong>DDoS / Bots:</strong> rate limiting, WAF, CAPTCHA</li>
+          <li><strong>Backup & Recovery:</strong> regular backups and WAL archive</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- DEMO -->
+    <section id="demo" class="section">
+      <div class="container narrow">
+        <h3>Trading Demo</h3>
+        <p class="muted">Simulate buy/sell actions — this demo runs locally only (no server).</p>
+
+        <div class="demo-grid">
+          <div class="panel market">
+            <h4>Market</h4>
+            <table class="table">
+              <thead><tr><th>Symbol</th><th>Name</th><th>Price</th></tr></thead>
+              <tbody id="assets-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="panel form">
+            <h4>Place Order</h4>
+            <form id="order-form">
+              <label>Asset
+                <select id="asset-select"></select>
+              </label>
+              <label>Side
+                <select id="side-select">
+                  <option>Buy</option>
+                  <option>Sell</option>
+                </select>
+              </label>
+              <label>Quantity
+                <input id="qty-input" type="number" min="1" value="1" />
+              </label>
+              <div class="form-row">
+                <button type="submit" class="btn primary">Submit Order</button>
+                <button type="button" id="reset-btn" class="btn outline">Reset</button>
+              </div>
+              <div id="order-msg" class="msg"></div>
+            </form>
+            <div class="account">
+              <p><strong>Balance:</strong> $<span id="balance">100000</span></p>
+              <h5>Positions</h5>
+              <div id="positions-list" class="positions"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel orders">
+          <h4>Recent Orders</h4>
+          <div id="orders-list" class="orders-list muted">No orders yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section alt">
+      <div class="container narrow text-center">
+        <h3>About the Project</h3>
+        <p class="muted">Developed by <strong>Islam</strong>, <strong>Alinazar</strong>, and <strong>Bekzhan</strong> as part of ICT Assignment 4 — Information System Development.</p>
+        <p class="muted">This prototype demonstrates database design and cybersecurity practices in a trading context.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container narrow text-center muted">© 2025 Secure Trading System — Astana IT University</div>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
